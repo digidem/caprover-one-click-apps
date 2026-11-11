@@ -1,0 +1,21 @@
+flowchart LR
+  browser["User — browser"]
+
+  subgraph cap["CapRover — one-click app <app>"]
+    api["<app> — librechat-api<br/>librechat/librechat-api (pinned)<br/>boot: env validation → librechat.yaml → GC skills → node server"]
+    mongo[("<app>-mongodb<br/>mongo (pinned)<br/>chats · users · encrypted API keys<br/>volume <app>-mongo-data")]
+    pgmcp["<app>-pg-mcp — optional sidecar<br/>crystaldba/postgres-mcp:0.3.0<br/>--access-mode=restricted · SSE<br/>sleeps unless DATABASE_URI is set"]
+  end
+
+  subgraph mcp["Optional MCP integrations"]
+    sup["superset-mcp (live in production)<br/>Superset pinned 6.1.0 · Bearer JWT<br/>one process per identity (MCP_DEV_USERNAME)"]
+    wm["Windmill ≥ 1.484.0<br/>dedicated workspace librechat-agent"]
+    pg[("Shared PostgreSQL<br/>SELECT-only role")]
+  end
+
+  browser -->|"HTTPS"| api
+  api -->|"mongoose / MONGO_URI"| mongo
+  api -.->|"PG_MCP_ENABLED=1"| pgmcp
+  pgmcp -.->|"read-only queries"| pg
+  api -.->|"https:// (or srv-captain-- internal)"| sup
+  api -.->|"https:// (or srv-captain-- internal)"| wm
