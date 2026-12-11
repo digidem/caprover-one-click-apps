@@ -29,9 +29,9 @@ caproverOneClickApp:
     variables:
         - id: '$$cap_comapeocloud_docker_image'
           label: CoMapeo Archive Server Docker Image
-          defaultValue: 'ghcr.io/digidem/comapeo-cloud:1.0.0'
+          defaultValue: 'ghcr.io/digidem/comapeo-cloud:1'
           validRegex: /^ghcr\.io\/digidem\/comapeo-cloud:[0-9A-Za-z_.\-]+$|^communityfirst\/comapeo-cloud:[0-9a-z_\.\-]+$|^communityfirst\/comapeo-cloud-client:[0-9a-z_\.\-]+$|^communityfirst\/comapeo-cloud:[\w\.\-]+$|^communityfirst\/comapeo-cloud-client:[\w\.\-]+$/
-          description: 'Images are on ghcr.io (ghcr.io/digidem/comapeo-cloud); tags 1.0.0, 1.0, 1 exist. communityfirst/* is legacy (0.4.0 and older).'
+          description: 'Images are on ghcr.io (ghcr.io/digidem/comapeo-cloud); tag 1 follows every 1.x release without breaking changes; pin 1.0.0 to stay on one version. communityfirst/* is legacy (0.4.0 and older).'
 
         - id: '$$cap_server_bearer_token'
           label: Token for authenticating API requests.
